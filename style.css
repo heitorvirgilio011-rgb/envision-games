@@ -27,6 +27,7 @@ ol li::before{content:counter(c);display:block;font-size:clamp(56px,7vw,100px);l
 .contato .mail{font:600 clamp(20px,2.4vw,32px)/1.2 "Chakra Petch",sans-serif}
 @media(max-width:760px){.intro,.par,.inv{grid-template-columns:minmax(0,1fr)}.inv .foto{order:0}.par>div,.inv>div{padding:28px var(--lado) 44px}ol{grid-template-columns:repeat(2,minmax(0,1fr))}.top{padding-block:12px}.brand img{width:150px}nav{gap:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.insta a{color:#fff;display:inline-flex;align-items:center;gap:10px;min-height:44px;font:600 clamp(18px,1.9vw,24px)/1.2 "Chakra Petch",sans-serif;text-underline-offset:6px}.insta svg{flex:none}
 .mail a{color:#fff;display:inline-block;padding:8px 0;text-underline-offset:6px;overflow-wrap:anywhere}
 
 /* Botões da abertura */
