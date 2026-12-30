@@ -3,29 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action mailto:">
+<meta name="referrer" content="no-referrer">
 <title>Envision Games</title>
 <meta name="claude:search" content="Site da Envision Games, estúdio de jogos de seis amigos. Abre com o nome gigante revelando a paisagem do Vale do Torneio e um minijogo de pular pedras; depois apresenta o jogo de luta em desenvolvimento no Roblox e o contato, em azul vivo.">
 <meta name="description" content="Envision Games é um estúdio de jogos independente. Jogue o minijogo e conheça o Vale do Torneio, nosso jogo de luta no Roblox.">
 <meta name="theme-color" content="#1257F0">
 <link rel="icon" href="logo/icone.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fontes/letras.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<section class="aviso" id="aviso" aria-labelledby="t-aviso" hidden>
+  <div><h2 id="t-aviso">Cookies e dados no seu navegador</h2>
+  <p>Este site não usa cookies de rastreamento, estatística nem anúncios. Se você aceitar, guardamos só o recorde do minijogo, neste aparelho. <a href="cookies.html">Política de cookies</a></p></div>
+  <div class="opcoes"><button type="button" class="acao" data-escolha="nao">Recusar</button><button type="button" class="acao" data-escolha="sim">Aceitar</button></div>
+</section>
 <header class="top">
-  <a class="brand" href="index.html"><img src="logo/logo-fundo-azul.svg" alt="Envision Games, início" width="187" height="52"></a>
-  <nav aria-label="Seções"><a href="#minijogo">Minijogo</a><a href="#jogo">O Vale</a><a href="#contato">Contato</a></nav>
+  <a class="brand" href="index.html"><img src="logo/logo-fundo-azul.svg" alt="Envision Games, página inicial" width="187" height="52"></a>
+  <nav aria-label="Menu principal"><a href="#minijogo">Minijogo</a><a href="#jogo">O Vale</a><a href="#contato">Contato</a></nav>
+  <a class="acess" href="acessibilidade.html"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="6.4" r="1.9" fill="currentColor"/><path d="M6 9.4 12 10.6 18 9.4M12 10.6V14M12 13.6 9.2 19M12 13.6 14.8 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Acessibilidade</a>
 </header>
 <main id="conteudo" tabindex="-1">
   <section class="hero" id="abertura">
-    <svg class="letreiro" viewBox="0 0 626 100" role="img" aria-label="Envision">
+    <svg class="letreiro" viewBox="0 0 626 100" role="img" aria-label="Envision, em letras gigantes que mostram a paisagem do Vale do Torneio">
       <defs>
         <mask id="letras"><g fill="#fff" stroke="#fff" stroke-width="20"><g><g transform="translate(0)"><path fill="none" d="M72 10H10V90H72M10 50H64"/></g><g transform="translate(88)"><path stroke="none" d="M0 0H24L60 62V0H80V100H56L20 38V100H0Z"/></g><g transform="translate(180)"><path stroke="none" d="M0 0H22L43 68 64 0H86L55 100H31Z"/></g><g transform="translate(278)"><path fill="none" d="M10 0V100"/></g></g><g id="linha2"><g transform="translate(314)"><path fill="none" d="M74 10H20L10 20V40L20 50H64L74 60V80L64 90H8"/></g><g transform="translate(410)"><path fill="none" d="M10 0V100"/></g><g transform="translate(446)"><path fill="none" d="M20 10H64L74 20V80L64 90H20L10 80V20Z"/></g><g transform="translate(546)"><path stroke="none" d="M0 0H24L60 62V0H80V100H56L20 38V100H0Z"/></g></g></g></mask>
         <radialGradient id="luz" gradientUnits="userSpaceOnUse" cx="313" cy="50" r="130"><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></radialGradient>
       </defs>
       <g mask="url(#letras)">
-        <image href="img/refino-vale.jpg" x="0" y="-45" width="626" height="265"/>
+        <image id="paisagem" href="img/refino-vale.jpg" x="0" y="-45" width="626" height="265"/>
         <rect width="626" height="230" fill="url(#luz)"/>
       </g>
     </svg>
@@ -33,7 +41,7 @@
       <h1>Seis amigos criando os jogos que querem jogar</h1>
       <div>
         <p>Somos a Envision Games. Nosso primeiro projeto é o Vale do Torneio, um jogo de luta feito no Roblox. Enquanto ele não sai, jogue aqui mesmo.</p>
-        <div class="botoes"><a class="btn" id="jogar" href="#minijogo">Jogar agora</a><a class="btn vaz" href="#jogo">Conhecer o Vale</a></div>
+        <div class="botoes"><a class="btn" id="jogar" href="#minijogo">Jogar agora</a><a class="btn vaz" href="#jogo">Conhecer o Vale</a><button type="button" class="link" id="pausar" aria-pressed="false">Pausar animações</button></div>
       </div>
     </div>
   </section>
@@ -46,6 +54,7 @@
     </button>
     <div class="placar">
       <p id="ajuda">Pule as pedras com toque, clique ou Espaço. A cada 5 pedras, uma das seis partes do símbolo acende.</p>
+      <label class="marcar"><input type="checkbox" id="calmo"><span>Modo calmo: pedras mais lentas</span></label>
       <p class="recorde">Seu recorde: <strong>0</strong></p>
     </div>
     <p class="sr" role="status"></p>
@@ -61,11 +70,11 @@
   </section>
 
   <section class="par">
-    <img src="img/menu-criacao.jpg" width="1176" height="498" loading="lazy" alt="Tela de criação com um lutador da raça Silvar, de galhada verde brilhante">
+    <figure class="foto"><img src="img/menu-criacao.jpg" width="1176" height="498" loading="lazy" alt="Tela de criação com um lutador da raça Silvar, de galhada verde brilhante"></figure>
     <div><h3>Crie o seu lutador</h3><p>Escolha raça, corpo, rosto, cabelo, roupa e a cor da energia. Cada raça tem formas próprias para liberar no combate.</p></div>
   </section>
   <section class="par inv">
-    <img src="img/torneio-luta.jpg" width="1176" height="498" loading="lazy" alt="Dois lutadores trocando golpes em frente ao prédio do Grande Torneio">
+    <figure class="foto"><img src="img/torneio-luta.jpg" width="1176" height="498" loading="lazy" alt="Dois lutadores trocando golpes em frente ao prédio do Grande Torneio"></figure>
     <div><h3>Lute no chão e no ar</h3><p>Combos, defesa na hora certa, rajadas de energia e disputa de feixes. Enfrente um amigo no Versus ou treine contra o robô.</p></div>
   </section>
 
@@ -77,12 +86,36 @@
   </section>
 
   <section class="contato" id="contato" aria-labelledby="t-con">
-    <h2 id="t-con">Fale com a gente</h2>
-    <p>Quer testar o jogo, dar uma ideia ou fazer uma parceria?</p>
-    <p class="mail"><a href="mailto:envisiion.games@gmail.com">envisiion.games@gmail.com</a></p>
+    <div>
+      <h2 id="t-con">Fale com a gente</h2>
+      <p>Quer testar o jogo, dar uma ideia ou fazer uma parceria? Escreva direto para o nosso e-mail ou use o formulário.</p>
+      <p class="mail"><a href="mailto:envisiion.games@gmail.com">envisiion.games@gmail.com</a></p>
+      <p>Menores de 18 anos: peçam ajuda ao responsável. Não mandem documento, endereço, telefone ou foto pessoal.</p>
+      <svg class="montar" viewBox="-112 -128 224 256" aria-hidden="true"><path fill="#fff" d="M0 119.6 103.6 59.8V20.6L0 80.4Z"/><path fill="#a6c8ff" d="M-103.6 59.8-69.6 40.2 0 80.4V119.6Z"/><path fill="#d3e5ff" d="M-103.6-59.8-69.6-40.2V40.2L-103.6 59.8Z"/><path fill="#fff" d="M-103.6-59.8 0-119.6V-80.4L-69.6-40.2Z"/><path fill="#a6c8ff" d="M0-119.6 103.6-59.8V-50H52.6L0-80.4Z"/><path fill="#fff" d="M-69.6 20.55 52.6-50H103.6V-40.2L-52.6 50-69.6 40.2Z"/></svg>
+    </div>
+    <form id="form" action="mailto:envisiion.games@gmail.com" method="post" enctype="text/plain" aria-describedby="f-nota">
+      <p id="f-nota">Todos os campos são obrigatórios. O site não guarda nem envia nada: o botão monta a mensagem no seu aplicativo de e-mail, e você decide se manda.</p>
+      <div class="campo"><label for="f-assunto">Assunto</label>
+        <select id="f-assunto" name="assunto" required aria-describedby="e-assunto"><option value="">Escolha um assunto</option><option>Quero testar o jogo</option><option>Tenho uma ideia</option><option>Parceria</option><option>Problema de acessibilidade</option><option>Privacidade e meus dados</option><option>Outro assunto</option></select>
+        <p class="erro" id="e-assunto"></p></div>
+      <div class="campo"><label for="f-msg">Mensagem (até 800 letras)</label>
+        <textarea id="f-msg" name="mensagem" rows="5" maxlength="800" required aria-describedby="e-msg"></textarea>
+        <p class="erro" id="e-msg"></p></div>
+      <div class="campo"><label class="marcar"><input type="checkbox" id="f-ok" required aria-describedby="e-ok"><span>Li a <a href="privacidade.html">Política de privacidade</a> e concordo que a Envision Games use meu e-mail e esta mensagem só para me responder.</span></label>
+        <p class="erro" id="e-ok"></p></div>
+      <div class="campo"><label class="marcar"><input type="checkbox" id="f-idade" required aria-describedby="e-idade"><span>Tenho 18 anos ou mais, ou meu responsável autorizou este contato.</span></label>
+        <p class="erro" id="e-idade"></p></div>
+      <div class="botoes"><button type="submit" class="acao">Abrir no meu e-mail</button><button type="button" class="acao clara" id="copiar">Copiar mensagem</button></div>
+      <p id="f-status" role="status"></p>
+    </form>
   </section>
 </main>
-<footer><img src="logo/logo-fundo-escuro.svg" alt="Envision Games" width="187" height="52"><p>© 2026 Envision Games</p><a href="termos.html">Termos de uso</a><a href="marca.html">Logo e marca</a></footer>
+<footer>
+  <img src="logo/logo-fundo-escuro.svg" alt="Envision Games" width="187" height="52">
+  <nav aria-label="Informações legais"><a href="termos.html">Termos de uso</a><a href="privacidade.html">Privacidade</a><a href="cookies.html">Cookies</a><a href="reembolso.html">Reembolso</a><a href="acessibilidade.html">Acessibilidade</a><a href="marca.html">Logo e marca</a><button type="button" class="link" id="preferencias">Preferências de cookies</button></nav>
+  <p>© 2026 Envision Games. Projeto independente, sem CNPJ. Contato: <a href="mailto:envisiion.games@gmail.com">envisiion.games@gmail.com</a></p>
+</footer>
+<script src="site.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

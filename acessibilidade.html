@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action mailto:">
+<meta name="referrer" content="no-referrer">
+<title>Acessibilidade | Envision Games</title>
+<meta name="claude:search" content="Recursos de acessibilidade do site da Envision Games, atalhos de teclado, limites conhecidos e como avisar sobre uma barreira.">
+<meta name="description" content="Recursos de acessibilidade do site da Envision Games, atalhos de teclado, limites conhecidos e como avisar sobre uma barreira.">
+<meta name="theme-color" content="#1257F0">
+<link rel="icon" href="logo/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fontes/letras.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<section class="aviso" id="aviso" aria-labelledby="t-aviso" hidden>
+  <div><h2 id="t-aviso">Cookies e dados no seu navegador</h2>
+  <p>Este site não usa cookies de rastreamento, estatística nem anúncios. Se você aceitar, guardamos só o recorde do minijogo, neste aparelho. <a href="cookies.html">Política de cookies</a></p></div>
+  <div class="opcoes"><button type="button" class="acao" data-escolha="nao">Recusar</button><button type="button" class="acao" data-escolha="sim">Aceitar</button></div>
+</section>
+<header class="top">
+  <a class="brand" href="index.html"><img src="logo/logo-fundo-azul.svg" alt="Envision Games, página inicial" width="187" height="52"></a>
+  <nav aria-label="Menu principal"><a href="index.html#minijogo">Minijogo</a><a href="index.html#jogo">O Vale</a><a href="index.html#contato">Contato</a></nav>
+  <a class="acess" href="acessibilidade.html"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="6.4" r="1.9" fill="currentColor"/><path d="M6 9.4 12 10.6 18 9.4M12 10.6V14M12 13.6 9.2 19M12 13.6 14.8 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Acessibilidade</a>
+</header>
+<main id="conteudo" tabindex="-1">
+  <div class="capa"><h1>Acessibilidade</h1><p>Queremos que todo mundo consiga usar o site. Última atualização: 30 de dezembro de 2026.</p></div>
+  <div class="termos">
+    <h2>O que o site tem</h2>
+    <ul>
+      <li>Descrição em texto das imagens para leitores de tela.</li>
+      <li>Navegação completa pelo teclado, com destaque visível de onde você está.</li>
+      <li>Atalho para pular direto ao conteúdo, no começo de cada página.</li>
+      <li>Cores com contraste conferido e textos que podem ser ampliados.</li>
+      <li>Botão para pausar as animações contínuas da página inicial (a luz da abertura e o cenário do minijogo). Se o seu aparelho pede menos movimento, o site já abre sem animações.</li>
+      <li>Modo calmo no minijogo, com pedras mais lentas.</li>
+    </ul>
+
+    <h2>Teclas</h2>
+    <dl>
+      <div><dt>Tab</dt><dd>Vai para o próximo link, botão ou campo. Com Shift, volta.</dd></div>
+      <div><dt>Enter</dt><dd>Abre links e aperta botões.</dd></div>
+      <div><dt>Espaço</dt><dd>Aperta botões, marca caixas e pula no minijogo.</dd></div>
+    </dl>
+
+    <h2>O que ainda falta</h2>
+    <p>O minijogo depende de ver as pedras chegando, então ainda não funciona bem para pessoas cegas. Ele é só uma brincadeira: nenhuma informação do site depende dele. O site também ainda não tem tradução em Libras.</p>
+    <p>Seguimos como referência as diretrizes WCAG 2.2, nível AA. O site ainda não passou por uma auditoria oficial.</p>
+
+    <h2>Encontrou uma barreira?</h2>
+    <p>Escreva para <a href="mailto:envisiion.games@gmail.com">envisiion.games@gmail.com</a> contando a página e o que aconteceu. Isso ajuda muito.</p>
+  </div>
+</main>
+<footer>
+  <img src="logo/logo-fundo-escuro.svg" alt="Envision Games" width="187" height="52">
+  <nav aria-label="Informações legais"><a href="termos.html">Termos de uso</a><a href="privacidade.html">Privacidade</a><a href="cookies.html">Cookies</a><a href="reembolso.html">Reembolso</a><a href="acessibilidade.html">Acessibilidade</a><a href="marca.html">Logo e marca</a><button type="button" class="link" id="preferencias">Preferências de cookies</button></nav>
+  <p>© 2026 Envision Games. Projeto independente, sem CNPJ. Contato: <a href="mailto:envisiion.games@gmail.com">envisiion.games@gmail.com</a></p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
